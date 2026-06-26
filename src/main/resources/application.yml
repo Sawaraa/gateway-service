@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: auth-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/auth/**
+
+            - id: oauth2-route
+              uri: http://localhost:8081
+              predicates:
+                - Path=/oauth2/**
+
+            - id: login-route
+              uri: http://localhost:8081
+              predicates:
+                - Path=/login/**
+
+            - id: main-service
+              uri: http://localhost:8080
+              predicates:
+                - Path=/api/**
+
+server:
+  port: 8082
